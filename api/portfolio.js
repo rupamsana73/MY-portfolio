@@ -22,7 +22,14 @@ async function sendMail(to,replyTo,subject,textContent){
    const {messageId}=await result.json();
    if(messageId)return messageId;
   }
-  console.warn('Portfolio email rejected',result.status)
+  let reason='unknown';
+  if(!result.ok){
+   const {message='',code=''}=await result.json().catch(()=>({}));
+   if(/unrecognised ip|unrecognized ip|ip address|authori[sz]ed_ips/i.test(message))reason='IP restriction';
+   else if(/key not found|invalid api key/i.test(message))reason='key invalid';
+   else if(['unauthorized','permission_denied','invalid_parameter','access_denied'].includes(code))reason=code;
+  }
+  console.warn('Portfolio email rejected',result.status,reason)
  }catch(error){console.warn('Portfolio email unavailable',error.name)}
  return false
 }
