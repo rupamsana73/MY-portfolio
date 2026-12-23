@@ -154,7 +154,9 @@ form.onsubmit=async e=>{
  try{
  const res=await fetch('/api/portfolio',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(15000)});
  const r=await res.json();if(!res.ok||!r.saved){feedback.textContent=r.error||'Please try again.';return}
- feedback.textContent=data.kind==='interview'?word('Request saved. Await confirmation by email.','অনুরোধ জমা হয়েছে। ইমেলে নিশ্চিতকরণের অপেক্ষা করো।'):word('Message saved in Rupam’s inbox.','বার্তা রূপমের ইনবক্সে জমা হয়েছে।');
+ const saved=data.kind==='interview'?word('Interview request saved. The time is not booked yet.','ইন্টারভিউয়ের অনুরোধ জমা হয়েছে। সময় এখনও চূড়ান্ত হয়নি।'):word('Message saved in Rupam’s inbox.','বার্তা রূপমের ইনবক্সে জমা হয়েছে।');
+ const receipt=r.confirmation?word('Check your email for a receipt.','রসিদের জন্য ইমেল দেখো।'):word('Email receipt unavailable. Keep this reference.','ইমেল রসিদ পাওয়া যায়নি। রেফারেন্সটি রেখে দাও।');
+ feedback.textContent=[saved,receipt,r.reference?'#'+r.reference:''].join(' ');
  form.reset()
  }catch{feedback.textContent=word('Delivery unconfirmed. Please email ','পাঠানো নিশ্চিত হয়নি। ইমেল করো ')+p.email}
  finally{submit.disabled=false}
