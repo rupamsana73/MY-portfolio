@@ -153,7 +153,7 @@ $('#theme').addEventListener('click',()=>dirty=true);
 let last=0;
 function animate(now){
  requestAnimationFrame(animate);
- if(recruiter()||now-last<32)return;
+ if(now-last<32||document.body.classList.contains('opening')||recruiter())return;
  const dt=Math.min(60,now-last);last=now;
  if(visible){if(spin&&!drag){yaw+=dt*.00028;dirty=true}if(dirty)draw()}
  if(reduced.matches)return;

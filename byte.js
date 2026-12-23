@@ -25,20 +25,29 @@ const intro=$('#intro'),chat=$('#chat'),launcher=$('#askByte'),log=$('#log'),box
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const introMs=3600;
 intro.style.setProperty('--duration',introMs+'ms');
-let timer;
-function playIntro(){
+let timer, revealTimer;
+function revealHome(){document.body.classList.remove('opening')}
+function stopIntro(){
  clearTimeout(timer);
- intro.showModal();
- timer=setTimeout(()=>intro.close(),reduce.matches?1200:introMs)
+ clearTimeout(revealTimer);
+ revealHome()
 }
-intro.onclose=()=>clearTimeout(timer);
+function playIntro(){
+ intro.showModal();
+ // Start the hero just before the overlay fades, so the two overlap.
+ if(document.body.classList.contains('opening')) revealTimer=setTimeout(revealHome,introMs*.72);
+ timer=setTimeout(()=>intro.close(),reduce.matches?1200:introMs+500)
+}
+intro.onanimationend=e=>{
+ if(e.target===intro&&e.animationName==='liftIntro'&&!reduce.matches) intro.close()
+};
+intro.onclose=stopIntro;
 intro.onclick=()=>intro.close();
 if(!reduce.matches&&!location.hash&&!document.documentElement.classList.contains('recruit')){
  let first=true;
- try{first=sessionStorage.rsIntro!=='orbit2';sessionStorage.rsIntro='orbit2'}catch{}
+ try{first=sessionStorage.rsIntro!=='orbit3';sessionStorage.rsIntro='orbit3'}catch{}
  if(first){
  document.body.classList.add('opening');
- intro.addEventListener('close',()=>document.body.classList.remove('opening'),{once:true});
  playIntro()
  }
 }

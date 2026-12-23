@@ -1,51 +1,52 @@
+body.opening> :not(#intro){visibility:hidden}
 body.opening .bio>*,body.opening .console,body.opening #askByte{animation-play-state:paused!important}
 .byte{width:34px;height:34px;stroke:none;filter:drop-shadow(0 0 9px #ac81ff60)}
 #intro{
- --violet:#c0a2ff;--ice:#74ffe2;
+ --violet:#c0a2ff;--ice:#74ffe2;--glide:cubic-bezier(.22,.72,.25,1);
  position:fixed;inset:0;max-width:none;max-height:none;width:100%;height:100%;margin:0;
  border:0;border-radius:0;overflow:hidden;isolation:isolate;
  background:radial-gradient(ellipse at 50% 42%,#302064 0%,#151030 36%,#070713 76%);color:white
 }
-#intro[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;animation:liftIntro var(--duration) both}
+#intro[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;animation:liftIntro var(--duration) ease-in-out both}
 #intro::backdrop{background:transparent;backdrop-filter:none}
-#intro .sky{position:absolute;inset:0;z-index:-2;animation:skyIn 3.6s ease-out both}
+#intro .sky{position:absolute;inset:0;z-index:-2;animation:skyIn var(--duration) ease-out both}
 .sky:before,.sky:after{content:'';position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;box-shadow:3vw 7vh 0px #b19afd,76vw 35vh 1px #fcfaff,49vw 85vh 2px #75fce1,22vw 60vh 0px #b19afd,95vw 57vh 1px #fcfaff,68vw 76vh 2px #75fce1,41vw 20vh 0px #b19afd,14vw 83vh 1px #fcfaff,87vw 71vh 2px #75fce1,60vw 81vh 0px #b19afd,33vw 16vh 1px #fcfaff,6vw 70vh 2px #75fce1,79vw 49vh 0px #b19afd,52vw 50vh 1px #fcfaff,25vw 73vh 2px #75fce1,98vw 21vh 0px #b19afd,71vw 88vh 1px #fcfaff,44vw 80vh 2px #75fce1,17vw 94vh 0px #b19afd,90vw 33vh 1px #fcfaff,63vw 91vh 2px #75fce1,36vw 74vh 0px #b19afd,9vw 79vh 1px #fcfaff,82vw 9vh 2px #75fce1,55vw 58vh 0px #b19afd,28vw 32vh 1px #fcfaff,1vw 28vh 2px #75fce1,74vw 46vh 0px #b19afd,47vw 86vh 1px #fcfaff,20vw 51vh 2px #75fce1,93vw 38vh 0px #b19afd,66vw 47vh 1px #fcfaff,39vw 78vh 2px #75fce1,12vw 34vh 0px #b19afd,85vw 12vh 1px #fcfaff,58vw 12vh 2px #75fce1,31vw 34vh 0px #b19afd,4vw 78vh 1px #fcfaff,77vw 47vh 2px #75fce1,50vw 38vh 0px #b19afd,23vw 51vh 1px #fcfaff,96vw 86vh 2px #75fce1,69vw 46vh 0px #b19afd,42vw 28vh 1px #fcfaff,15vw 32vh 2px #75fce1,88vw 58vh 0px #b19afd,61vw 9vh 1px #fcfaff,34vw 79vh 2px #75fce1,7vw 74vh 0px #b19afd,80vw 91vh 1px #fcfaff,53vw 33vh 2px #75fce1,26vw 94vh 0px #b19afd,99vw 80vh 1px #fcfaff,72vw 88vh 2px #75fce1}
 .sky:after{transform:translate(6vw,9vh);opacity:.45}
 .sky i{position:absolute;left:18%;top:34%;height:2px;width:clamp(80px,14vw,200px);background:linear-gradient(90deg,white,transparent);transform:rotate(-35deg);animation:streak 1.35s .2s ease-in both}
 .sky i:nth-child(2){left:78%;top:48%;animation-delay:1.15s}
 .sky i:nth-child(3){left:44%;top:15%;animation-delay:1.85s}
 .horizon{position:absolute;inset:78% 0 0;z-index:-1;perspective:180px;background:radial-gradient(ellipse 55% 45% at 50% 0,#8f60ff59,transparent);animation:enter .95s both}
-.horizon:before{content:'';position:absolute;inset:0 -25% -100%;transform-origin:top;transform:rotateX(66deg);background:linear-gradient(#c29aff40 1px,transparent 1px),linear-gradient(90deg,#c29aff40 1px,transparent 1px);background-size:52px 28px;mask-image:linear-gradient(black,transparent 51%);animation:driftGrid 2s linear infinite}
+.horizon:before{content:'';position:absolute;inset:0 -25% -100%;transform-origin:top;transform:rotateX(66deg);background:linear-gradient(#c29aff40 1px,transparent 1px),linear-gradient(90deg,#c29aff40 1px,transparent 1px);background-size:52px 28px;mask-image:linear-gradient(black,transparent 51%);animation:driftGrid 3.4s linear infinite}
 .horizon:after{content:'';position:absolute;inset:0 4% auto;height:1px;background:linear-gradient(90deg,transparent,#bd90ff,#b6ffee,#bd90ff,transparent)}
-.orbit{position:relative;width:clamp(107px,18vh,164px);aspect-ratio:1;display:grid;place-items:center;animation:popByte 1s cubic-bezier(.15,.75,.22,1.24) both}
-.orbit:before,.orbit:after,.satellites{content:'';position:absolute;inset:0;border-radius:50%;border:1px solid #bea6ff42;border-top:2px solid var(--ice);border-bottom:2px solid var(--violet);animation:spinByte 2.4s linear infinite}
+.orbit{position:relative;width:clamp(107px,18vh,164px);aspect-ratio:1;display:grid;place-items:center;animation:popByte 1.15s var(--glide) both}
+.orbit:before,.orbit:after,.satellites{content:'';position:absolute;inset:0;border-radius:50%;border:1px solid #bea6ff42;border-top:2px solid var(--ice);border-bottom:2px solid var(--violet);animation:spinByte 3.6s linear infinite}
 .orbit:after{inset:-12px;border-style:dashed;border-width:1px;border-color:#bdacff68;animation:spinByte 18s linear infinite reverse}
 .satellites{inset:-24px;border:1px solid #b5abff29;animation:spinByte 4s linear infinite reverse}
 .satellites:before,.satellites:after{content:'';position:absolute;top:50%;left:-4px;width:7px;height:7px;border-radius:50%;background:currentColor;color:var(--ice);box-shadow:0 0 14px currentColor}
 .satellites:after{left:auto;right:-4px;color:var(--violet)}
-.orbit .byte{width:64%;height:auto;filter:drop-shadow(0 0 16px #ac81ff98);animation:hoverByte 1.65s ease-in-out infinite}
+.orbit .byte{width:64%;height:auto;filter:drop-shadow(0 0 16px #ac81ff98);animation:hoverByte 2.6s ease-in-out infinite}
 .orbit .eyes{animation:blinkByte 2.1s .15s infinite}
-.signature{display:flex;align-items:center;font:700 clamp(54px,10vh,88px)/1 monospace;letter-spacing:-.075em;margin:clamp(38px,5.5vh,58px) 0 13px;animation:popByte .65s .6s both}
-.signature span{color:var(--violet);animation:bracket .8s .6s both;--offset:-65px}
-.signature span:last-child{--offset:65px}
-.signature b{font-weight:700;margin:0 .06em;animation:ignite 1.25s 1.52s both}
-.introName{font:600 16px monospace;letter-spacing:.3em;text-transform:uppercase;animation:enter .68s 1s both}
-.introTrack{height:4px;width:min(58vw,244px);margin-top:clamp(20px,4vh,38px);background:#c9b9ff25;border-radius:6px;animation:enter .45s .25s both}
-.introTrack i{display:block;height:100%;border-radius:inherit;position:relative;background:linear-gradient(90deg,#996fff,#d0c0ff,var(--ice));animation:charge var(--duration) linear both}
+.signature{display:flex;align-items:center;font:700 clamp(54px,10vh,88px)/1 monospace;letter-spacing:-.075em;margin:clamp(38px,5.5vh,58px) 0 13px;animation:popByte .95s .48s var(--glide) both}
+.signature span{color:var(--violet);animation:bracket 1s .48s var(--glide) both;--offset:-30px}
+.signature span:last-child{--offset:30px}
+.signature b{font-weight:700;margin:0 .06em;text-shadow:0 0 24px #b794ff87}
+.introName{font:600 16px monospace;letter-spacing:.3em;text-transform:uppercase;animation:enter .96s .86s var(--glide) both}
+.introTrack{height:4px;width:min(58vw,244px);margin-top:clamp(20px,4vh,38px);background:#c9b9ff25;border-radius:6px;overflow:hidden;animation:enter .7s .12s var(--glide) both}
+.introTrack i{display:block;height:100%;border-radius:inherit;position:relative;background:linear-gradient(90deg,#996fff,#d0c0ff,var(--ice));animation:charge var(--duration) cubic-bezier(.3,.08,.35,1) both}
 .introTrack i:after{content:'';position:absolute;right:0;top:-1px;width:6px;height:6px;background:white;border-radius:50%;box-shadow:0 0 13px 3px var(--ice)}
 #intro button{position:absolute;right:5%;bottom:max(5%,env(safe-area-inset-bottom));width:auto;padding:0 16px;font:14px monospace;border:1px solid #ffffff45;background:#110f25c9;border-radius:23px}
-@keyframes charge{0%,11%{width:0}35%{width:38%}55%{width:62%}78%,100%{width:100%}}
-@keyframes liftIntro{0%,82%{transform:none;opacity:1}100%{transform:translateY(-8%) scale(1.15);opacity:0}}
+@keyframes charge{0%{transform:translateX(-100%)}78%,100%{transform:translateX(0)}}
+@keyframes liftIntro{0%,76%{opacity:1}100%{opacity:0}}
 @keyframes streak{0%{opacity:0;translate:20vw -14vw}30%{opacity:.86}100%{opacity:0;translate:-32vw 22vw}}
-@keyframes skyIn{from{opacity:.2;scale:.83}to{opacity:1;scale:1.1}}
-@keyframes driftGrid{to{background-position:0 28px}}
+@keyframes skyIn{from{opacity:.2;scale:.98}to{opacity:1;scale:1.035}}
+@keyframes driftGrid{to{transform:rotateX(66deg) translateY(28px)}}
 @keyframes spinByte{to{transform:rotate(360deg)}}
-@keyframes popByte{from{opacity:0;scale:.5;translate:0 15px}}
+@keyframes popByte{from{opacity:0;transform:translateY(10px) scale(.92)}}
 @keyframes hoverByte{50%{translate:0 -7px}}
 @keyframes bracket{from{opacity:0;translate:var(--offset) 0}}
-@keyframes ignite{50%{text-shadow:0 0 32px #b794ff}}
+
 @media(max-height:540px){.orbit{width:74px}.satellites{inset:-15px}.signature{font-size:42px;margin:24px 0 6px}.introTrack{margin-top:15px}.horizon{top:86%}}
-@media(prefers-reduced-motion:reduce){#intro *,#intro *:before,#intro *:after{animation:none!important}.sky i{display:none}}
+@media(prefers-reduced-motion:reduce){#intro[open],#intro *,#intro *:before,#intro *:after{animation:none!important}.sky i{display:none}}
 #askByte{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));right:clamp(14px,2.5vw,42px);z-index:5;border-radius:40px;padding:9px 19px 9px 12px;gap:9px;color:white;background:linear-gradient(120deg,#423363,#221a40);border:1px solid #b094ff;box-shadow:0 8px 26px #08031655,0 0 22px #9765ff44;font-size:15px;font-weight:600;animation:enter .6s .25s backwards}
 #askByte:hover{transform:translateY(-4px);box-shadow:0 0 30px #956cff88}
 .eyes{transform-origin:center;animation:blinkByte 4s infinite}
