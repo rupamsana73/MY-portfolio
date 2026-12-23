@@ -25,20 +25,20 @@ document.body.insertAdjacentHTML('beforeend',`
 <canvas id="dust" aria-hidden="true"></canvas>
 <dialog id="awards" aria-labelledby="awardTitle"><button aria-label="Close achievements">${icon('close')}</button><h2 id="awardTitle">Achievements</h2><div></div><small>Progress stays in this browser.</small></dialog>
 <div id="toast" role="status"></div>`);
-const quests={terminal:'Run a terminal command',globe:'Rotate the globe',case:'Open a case study',game:'Play Byte Runner',ask:'Ask Byte a question',profile:'Run profile.py',stats:'Explore coding activity'};
+const quests={quiz:'Complete the quiz',typing:'Finish the typing test',match:'Match all pairs',secret:'Find the hidden console',terminal:'Run a terminal command',globe:'Rotate the globe',case:'Open a case study',game:'Play Byte Runner',ask:'Ask Byte a question',profile:'Run profile.py',stats:'Explore coding activity'};
 const earned=new Set(saved('rsXP','').split(',').filter(k=>Object.hasOwn(quests,k)));
 let toastTimer;
 function renderXP(){
  $('#xp').textContent='✦ '+earned.size*25+' XP · '+earned.size+'/'+Object.keys(quests).length;
- $('#awards div').innerHTML=Object.entries(quests).map(([key,v])=>`<p>${earned.has(key)?'✓':'○'} ${v} <small>25 XP</small></p>`).join('')
+ $('#awards div').innerHTML=Object.entries(quests).map(([key,v])=>`<p><span class="medal">${earned.has(key)?'✦':'○'}</span> ${v} <small>25 XP</small></p>`).join('')
 }
 function unlock(k){
- if(earned.has(k)||recruiter())return;
+ if(!Object.hasOwn(quests,k)||earned.has(k)||recruiter())return;
  earned.add(k);save('rsXP',[...earned].join(','));renderXP();
  $('#toast').textContent='✦ +25 XP · '+quests[k];$('#toast').classList.add('visible');
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),2300)
 }
-renderXP();
+document.addEventListener('badge',e=>unlock(e.detail));renderXP();
 $('#xp').onclick=()=>$('#awards').showModal();
 $('#awards button').onclick=()=>$('#awards').close();
 $('#run').addEventListener('click',()=>unlock('profile'));
@@ -53,7 +53,7 @@ const cases=[
 ];
 document.querySelectorAll('[data-index]').forEach((b,i)=>b.addEventListener('click',()=>{
  const [name,challenge,approach,result]=cases[i],x=p.projects[i];
- $('dialog div').innerHTML=`<small>Case study · ${esc(x.category)}</small><h2 id="project-title">${esc(x.title)}</h2><strong>${name}</strong>${tags(x.tags)}<h3>Challenge</h3><p>${challenge}</p><h3>Implementation</h3><p>${approach}</p><h3>Outcome</h3><p>${result}</p>${x.url?external(x.url,esc(u.live)):''}`;
+ $('#projectDetail div').innerHTML=`<small>Case study · ${esc(x.category)}</small><h2 id="project-title">${esc(x.title)}</h2><strong>${name}</strong>${tags(x.tags)}<h3>Challenge</h3><p>${challenge}</p><h3>Implementation</h3><p>${approach}</p><h3>Outcome</h3><p>${result}</p>${x.url?external(x.url,esc(u.live)):''}`;
  $('dialog').scrollTop=0;unlock('case')
 }));
 const output=$('#output'),input=$('#line'),history=[];
@@ -69,7 +69,8 @@ function print(value,link,label){
  output.append(row);output.scrollTop=output.scrollHeight
 }
 const commands={
- help:()=>print(Object.keys(commands).join('  ')),
+ matrix:()=>document.dispatchEvent(new Event('secret')),
+ help:()=>print(Object.keys(commands).filter(k=>k!=='matrix').join('  ')),
  about:()=>print(p.name+' · '+p.role+' · '+p.location),
  skills:()=>print(Object.values(p.skills).flat().join(' · '),'#skills','Technical skills'),
  projects:()=>{filters[0].click();print(p.projects.map(x=>x.title).join(' · '),'#projects','Browse case studies')},

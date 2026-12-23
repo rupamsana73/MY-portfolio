@@ -62,7 +62,7 @@ document.body.insertAdjacentHTML('afterbegin',`
 <div class="role">${esc(p.role)}</div>
 <p>${esc(p.intro)}</p>
 <div class="actions"><a class="btn primary" href="#projects">${esc(u.work)} </a>
-<a class="btn" download href="${esc(p.resume)}">${icon('download')} ${esc(u.download)}</a></div>
+<button class="btn" id="readCV">${icon('book')} View résumé</button></div>
 <div class="social">${external(p.github,icon('github')+'GitHub')} ${external(p.linkedin,icon('linkedin')+'LinkedIn')}<a href="${mail}">${icon('mail')}Email</a></div>
 </div>
 <div class="console">
@@ -96,15 +96,15 @@ ${icon(x.icon)}<h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p>${tags(x.tags)}
 <section id="certificate">${heading('certificate','medal')}<small>${esc(cert.date)}</small><h3>${esc(cert.title)}</h3><p>${esc(cert.issuer)}</p></section>
 <section id="soft" class="wide">${heading('soft','user')}${tags(p.softSkills)}</section>
 <section class="wide" id="contact"><div>${heading('contact','mail')}<p>${esc(p.contact)}</p><a href="${mail}">${esc(p.email)} </a></div>
-<form method="post">
+<form method="post" action="/api/portfolio">
 <label>${esc(u.form[0])}<input required name="name" autocomplete="name" maxlength="100" pattern=".*\\S.*"></label>
 <label>${esc(u.form[1])}<input required name="email" type="email" autocomplete="email" maxlength="254"></label>
 <label>${esc(u.form[2])}<textarea required name="message" rows="5" maxlength="2500"></textarea></label>
 <input hidden type="checkbox" name="botcheck" tabindex="-1">
-<button class="btn primary">${esc(p.web3FormsKey?u.send:u.draft)} </button><output>${p.web3FormsKey?'':esc(u.fallback)}</output>
+<button class="btn primary">${esc(u.send)} </button><output></output>
 </form></section></main>
 <footer class="wrap">© ${new Date().getFullYear()} ${esc(p.name)}<a href="#home">${esc(u.top)} ${icon('up')}</a></footer>
-<dialog aria-labelledby="project-title"><button aria-label="Close">${icon('close')}</button><div></div></dialog>`);
+<dialog id="projectDetail" aria-labelledby="project-title"><button aria-label="Close">${icon('close')}</button><div></div></dialog>`);
 
 function theme(light){
   document.documentElement.classList.toggle('light',light);
@@ -144,33 +144,13 @@ filters.forEach((button,i)=>button.onclick=()=>{
   filters.forEach(b=>b.setAttribute('aria-pressed',b===button));
   document.querySelectorAll('article').forEach((card,j)=>card.hidden=!!i&&p.projects[j].category!==categories[i]);
 });
-const dialog=$('dialog');
+const dialog=$('#projectDetail');
 document.querySelectorAll('[data-index]').forEach(button=>button.onclick=()=>{
   const x=p.projects[button.dataset.index];
-  $('dialog div').innerHTML=`<h2 id="project-title">${esc(x.title)}</h2><p>${esc(x.summary)}</p>${tags(x.tags)}<ul>${x.features.map(f=>'<li>'+esc(f)+'</li>').join('')}</ul>${x.url?external(x.url,esc(u.live)+icon('out')):''}`;
+  $('#projectDetail div').innerHTML=`<h2 id="project-title">${esc(x.title)}</h2><p>${esc(x.summary)}</p>${tags(x.tags)}<ul>${x.features.map(f=>'<li>'+esc(f)+'</li>').join('')}</ul>${x.url?external(x.url,esc(u.live)+icon('out')):''}`;
   dialog.showModal();
 });
-$('dialog button').onclick=()=>dialog.close();
+$('#projectDetail button').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog&&!dialog.matches(':hover'))dialog.close()};
 const form=$('form'), feedback=$('form output'), submit=$('form button');
 form.message.oninput=()=>form.message.setCustomValidity(form.message.value.trim()?'':'Please enter a message.');
-form.onsubmit=async event=>{
-  event.preventDefault();
-  const data=new FormData(form);
-  if(data.has('botcheck')||submit.disabled)return;
-  const subject='Portfolio enquiry from '+data.get('name').trim();
-  if(!p.web3FormsKey){
-    location.href=mail+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(data.get('message')+'\n\n'+data.get('name')+'\n'+data.get('email'));
-    return;
-  }
-  data.set('access_key',p.web3FormsKey);
-  data.set('subject',subject);
-  submit.disabled=true; feedback.textContent=u.sending;
-  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),20000);
-  try{
-    const response=await fetch('https://api.web3forms.com/submit',{method:'POST',body:data,signal:controller.signal});
-    if(!response.ok||!(await response.json()).success)throw Error();
-    form.reset(); feedback.textContent=u.success;
-  }catch{feedback.textContent=u.error}
-  finally{clearTimeout(timer);submit.disabled=false}
-};

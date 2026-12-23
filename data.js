@@ -1,6 +1,8 @@
 // Edit this file, save, then push to the production branch.
 const profile = {
   leetcode: "Rupam_sana123",
+  certificateFile: "",
+  testimonials: [],
   web3FormsKey: "", // Public Web3Forms access key
   name: "Rupam Sana",
   initials: "RS",

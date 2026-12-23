@@ -93,7 +93,7 @@ function update(dt){
  score+=Math.floor(distance/10)-Math.floor((distance-dx)/10);
  if(score>best)best=score;
  hud();
- if(state==='over'){mode('over');save()}
+ if(state==='over'){mode('over');save();document.dispatchEvent(new CustomEvent('finish-run',{detail:score}))}
 }
 function save(){try{localStorage.byteBest=best}catch{}}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');

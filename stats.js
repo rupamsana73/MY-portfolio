@@ -24,13 +24,17 @@ async function github(){
  if(!Array.isArray(rows)||!rows.every(x=>valid(x.stargazers_count)&&typeof x.name==='string'))throw Error();
  repos.push(...rows);if(rows.length<100)break;if(page===20)throw Error()
  }
- return numbers({'Public repos':repos.length,Stars:repos.reduce((s,x)=>s+x.stargazers_count,0)})+repos.slice(0,3).map(x=>external(p.github+'/'+encodeURIComponent(x.name),esc(x.name))).join('')
+ const totals={};
+ for(const x of repos)if(x.language)totals[x.language]=(totals[x.language]||0)+1;
+ const langs=Object.entries(totals).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ const chart=langs.length?'<h4>Primary languages by repository</h4>'+langs.map(([k,v])=>`<label class="meter">${esc(k)}<meter max="${repos.length}" value="${v}"></meter>${v}</label>`).join(''):'';
+ return chart+numbers({'Public repos':repos.length,Stars:repos.reduce((s,x)=>s+x.stargazers_count,0)})+'<h4>Recently updated</h4>'+repos.slice(0,3).map(x=>external(p.github+'/'+encodeURIComponent(x.name),esc(x.name)+' · '+esc(x.updated_at.slice(0,10)))).join('')
 }
 async function contributions(){
  const data=await get('https://github-contributions-api.jogruber.de/v4/'+encodeURIComponent(git)+'?y=last');
  const days=data.contributions;
  if(!Array.isArray(days)||!days.length||!days.every(d=>valid(d.count)&&valid(d.level)))throw Error();
- return '<p>'+days.reduce((sum,d)=>sum+d.count,0).toLocaleString('en-IN')+' contributions in the last year</p><div class="heat" aria-label="Most recent 26 weeks">'+days.slice(-182).map(d=>`<i title="${esc(d.date)} · ${d.count}" style="opacity:${.12+Math.min(4,d.level)*.22}"></i>`).join('')+'</div>'
+ return '<p>'+days.reduce((sum,d)=>sum+d.count,0).toLocaleString('en-IN')+' contributions in the last year</p><div class="heat" aria-label="Most recent 26 weeks">'+days.slice(-182).map(d=>`<i data-value="${esc(d.date)} · ${d.count} contributions" title="${esc(d.date)} · ${d.count}" style="opacity:${.12+Math.min(4,d.level)*.22}"></i>`).join('')+'</div>'
 }
 async function leetcode(name){
  const id=encodeURIComponent(name);
@@ -49,7 +53,12 @@ async function leetcode(name){
  let day=Math.floor(Date.now()/86400000),run=0;
  if(!days.has(day))day--;
  while(days.has(day--))run++;
- streak='<p>'+run+' day submission streak · UTC</p>'
+ const end=Math.floor(Date.now()/86400000);
+ const records=Array.from({length:91},(_,i)=>{const t=end-90+i;return [new Date(t*86400000).toISOString().slice(0,10),Number(calendar[t*86400])||0]});
+ const peak=Math.max(1,...records.map(r=>r[1]));
+ const bars=records.slice(-30).map(([date,count])=>`<i data-value="${date} · ${count} submissions" title="${date} · ${count}" style="height:${Math.max(3,count/peak*100)}%;opacity:${count?1:.15}"></i>`).join('');
+ const cells=records.map(([date,count])=>`<i data-value="${date} · ${count} submissions" title="${date} · ${count}" style="opacity:${count?.4+.6*count/peak:.1}"></i>`).join('');
+ streak='<h4>Daily submissions · 30 days</h4><div class="daily">'+bars+'</div><h4>Streak calendar · 13 weeks</h4><div class="heat">'+cells+'</div><p>'+run+' day submission streak · UTC</p>'
  }
  return '<p><b>'+n+'</b> problems solved</p><div class="breakdown">'+[e,m,h].map(v=>'<i style="flex:'+v+'"></i>').join('')+'</div>'+numbers({Easy:e,Medium:m,Hard:h})+streak
 }
@@ -57,7 +66,7 @@ async function display(selector,task,fallback,token,prefix=''){
  const el=$(selector);el.innerHTML=prefix+'<p>Loading activity…</p>';
  try{
  const html=await task();
- if(token===attempt)el.innerHTML=prefix+html+'<small>Fetched '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</small>'
+ if(token===attempt)el.innerHTML=prefix+html+(html.includes('data-value')?'<output class="readout">Select a day for details</output>':'')+'<small>Fetched '+new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</small>'
  }catch{if(token===attempt)el.innerHTML=prefix+'<p>'+fallback+'</p>'}
 }
 let started=false;
@@ -78,5 +87,5 @@ new IntersectionObserver(([e])=>{
  if(!started)refresh();
  document.dispatchEvent(new Event('activity-view'))
  }
-},{threshold:.18}).observe($('#activity'))
+},{threshold:.03}).observe($('#activity'))
 })();

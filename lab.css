@@ -36,11 +36,11 @@ header{position:sticky;top:0;z-index:7;background:color-mix(in srgb,var(--bg) 78
 #awards p{display:flex;justify-content:space-between;gap:10px}
 #awards p small{white-space:nowrap}
 #awards div{margin-bottom:20px}
-dialog:first-of-type{max-height:85dvh;overflow:auto}
-dialog:first-of-type h2{margin:10px 0 16px}
-dialog:first-of-type h3{font-size:18px;margin-top:22px}
-dialog:first-of-type p{margin-top:6px}
-dialog:first-of-type a{margin-top:18px}
+#projectDetail{max-height:85dvh;overflow:auto}
+#projectDetail h2{margin:10px 0 16px}
+#projectDetail h3{font-size:18px;margin-top:22px}
+#projectDetail p{margin-top:6px}
+#projectDetail a{margin-top:18px}
 .stat,#summary{padding:clamp(16px,2.3vw,30px)}
 .stat a{margin-top:8px;overflow-wrap:anywhere;max-width:100%}
 .stat small{display:block;color:var(--dim);margin-top:12px;font-size:12px}
@@ -69,7 +69,7 @@ dialog:first-of-type a{margin-top:18px}
 @media(max-width:850px){.labgrid{grid-template-columns:minmax(0,1fr)}#toast{bottom:85px;width:max-content;max-width:92vw}.tools{padding:0 12px}}
 @media(max-width:500px){#lab,#activity{padding:15px}#sphere canvas{height:254px}.labTitle h2{font-size:21px}#cmd{padding:7px 10px}#output{padding:12px}.labTitle{margin-bottom:15px}}
 @media(prefers-reduced-motion:reduce){#dust{display:none}}
-@media(min-width:680px){#education{grid-row:6/8}.recruit #education{grid-row:5/7}}
+@media(min-width:680px){#education{grid-row:auto / span 2}.recruit #education{grid-row:auto / span 2}}
 @media(min-width:1081px){nav a[href="#contact"]{display:none}}
 @media(min-width:860px) and (max-width:965px){nav,nav.open{gap:12px}nav a{font-size:14px}}
 @media(max-width:859px){nav.open{overflow-y:auto;max-height:calc(100dvh - 90px)}}

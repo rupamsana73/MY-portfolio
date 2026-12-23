@@ -34,7 +34,7 @@ if(!reduce.matches&&!location.hash&&!document.documentElement.classList.contains
 }
 $('footer a').insertAdjacentHTML('beforebegin','<button id="replay">Replay intro</button>');
 $('#replay').onclick=playIntro;
-launcher.onclick=()=>{chat.showModal();log.scrollTop=log.scrollHeight};
+launcher.onclick=()=>{window.resumeMode=false;chat.showModal();log.scrollTop=log.scrollHeight};
 $('.chatHead button').onclick=()=>chat.close();
 chat.onclick=e=>{
  if(e.target===chat&&!chat.matches(':hover'))chat.close()
@@ -71,6 +71,7 @@ function answer(raw){
  const say=(en,be)=>bn?be:en;
  const find=re=>re.test(q);
  const project=p.projects.find(x=>q.replace(/\s/g,'').includes(x.title.toLowerCase().replace(/\s/g,'')));
+ if(window.resumeMode)return window.resumeMatch(raw);
  if(project)return [project.title+' · '+project.summary+' '+project.features[0]+' '+project.tags.join(' · '),project.url?['Live demo',project.url]:['View projects','#projects'],['Projects','Skills','Contact']];
  if(find(/resume|\bcv\b|রিজিউম|সিভি|বায়োডাটা/))return [say('Here’s Rupam’s résumé as a PDF.','রূপমের সিভি PDF হিসেবে ডাউনলোড করতে পারো।'),['Download résumé',p.resume]];
  if(find(/leetcode|leet code|লিটকোড/))return ["LeetCode · @"+p.leetcode,["View statistics","#activity"]];
@@ -94,6 +95,7 @@ function ask(value){
  log.scrollTop=log.scrollHeight;
  if(matchMedia('(pointer:fine)').matches)box.focus()
 }
+window.startGuide=()=>{window.resumeMode=true;chat.showModal();bubble('Ask about experience, education or the best project for a specific role. Answers come from this résumé.');suggest(['Backend experience','Database skills','Education','Recommend a project'])};
 $('#ask').onsubmit=e=>{e.preventDefault();ask(box.value)};
 log.addEventListener('click',event=>{
  if(event.target.getAttribute('href')==='#arcade')$('#arcade').click()

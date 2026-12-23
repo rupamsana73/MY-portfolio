@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: https://rupam-sana-portfolio.vercel.app/sitemap.xml
