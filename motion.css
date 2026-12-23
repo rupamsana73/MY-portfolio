@@ -1,0 +1,62 @@
+:root{--mint:#71e7cc;--rose:#ff99ca}
+.light{--mint:#08736b;--rose:#ac356d}
+.reading{position:fixed;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--accent),var(--rose),var(--mint));transform-origin:left;z-index:6;pointer-events:none}
+.art{display:block;width:100%;height:auto;color:var(--accent);stroke-width:2.2;overflow:hidden}
+#about{display:flex;flex-direction:column;overflow:hidden}
+.bridge{margin:auto auto 0;max-width:440px}
+.location{margin:18px 0 8px}
+#skills .skill{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+#skills strong{font-size:15px}
+#skills .tags span,.tags span{font-size:14px}
+#skills .tags span:hover,#soft span:hover{border-color:var(--accent);box-shadow:0 3px 15px var(--grid)}
+article{overflow:hidden;transition:transform .25s,border-color .3s,box-shadow .4s}
+article>.art{width:calc(100% + 48px);height:auto;margin:-24px -24px 9px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;--tint:color-mix(in srgb,currentColor 12%,transparent);background:radial-gradient(ellipse at 50% 70%,var(--tint),transparent 78%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:auto,22px 22px,22px 22px}
+.art.map{color:var(--mint)}.art.chart{color:var(--rose)}
+article:hover>.art{transform:none}
+article:focus-within{border-color:var(--accent)}
+#education .row{position:relative;padding-left:26px;gap:6px}
+#education .row:before,#education .row:after{position:absolute;content:"";left:5px;top:0;height:100%;width:2px;background:var(--accent);transform-origin:top}
+#education .row:first-of-type:before{top:50%;height:50%}
+#education .row:last-child:before{height:50%}
+#education .row:after{width:10px;height:10px;top:calc(50% - 5px);left:1px;border-radius:50%;box-shadow:0 0 0 4px var(--panel)}
+#education .row:first-of-type:after{background:var(--mint)}
+#education .row+.row{border:0}
+#experience small,#certificate small{display:inline-block}
+#experience h3,#certificate h3{margin-top:10px}
+.mailflight{max-width:365px;margin:38px auto 0}
+#contact>div{min-width:0}
+input,textarea{transition:box-shadow .25s,border-color .25s}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--glow)}
+label:focus-within{color:var(--accent)}
+@media(max-width:679px){.mailflight{width:65%;margin:0 auto}.bridge{max-width:340px}.row{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){
+ .shown .step:not([hidden]){animation:stepIn .65s cubic-bezier(.18,.81,.3,1) var(--delay) backwards}
+ .shown .skill.step{animation-name:slideIn}
+ .shown article.step:not([hidden]){animation-name:cardIn}
+ .shown .trace{stroke-dasharray:1;animation:drawPath 1.65s ease-in-out .22s backwards}
+ .shown .bargraph{transform-origin:bottom;transform-box:fill-box;animation:grow .75s cubic-bezier(.2,.85,.3,1.28) calc(.3s + var(--i)*90ms) backwards}
+ .shown .row:before{animation:grow .45s var(--delay) backwards}
+ .shown h2 svg{animation:unfold .8s ease-out}
+ .in-view .traffic{animation:cross 6s linear infinite}
+ .in-view .water{animation:drift 3s ease-in-out infinite alternate}
+ .in-view .float{animation:driftUp 3s ease-in-out infinite alternate}
+ .in-view .row:first-of-type:after{animation:pulse 2s infinite}
+ .shown .row:hover strong,.shown .skill:hover strong{color:var(--accent)}
+ .shown #project-title,dialog[open] li{animation:slideIn .45s ease-out backwards}
+ dialog[open] li:nth-child(2){animation-delay:.1s}dialog[open] li:nth-child(3){animation-delay:.2s}
+ .shown .step:hover .trace,article:focus-within .trace,#contact:focus-within .trace{animation:retrace 1s ease-out}
+ #certificate:hover h2 svg{transform:rotate(12deg) scale(1.16)}
+ .in-view h2 svg{transition:transform .45s}
+ .in-view label{transition:color .25s}
+ @media(pointer:fine){article:hover{transform:perspective(850px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-5px);box-shadow:0 12px 32px var(--glow)}}
+}
+@keyframes stepIn{from{opacity:0;translate:0 20px}}
+@keyframes slideIn{from{opacity:0;translate:-20px 0}}
+@keyframes cardIn{from{opacity:0;translate:0 32px;scale:.96}}
+@keyframes drawPath{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes retrace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes cross{from{translate:-25px 0}to{translate:320px 0}}
+@keyframes drift{from{translate:-9px 0}to{translate:9px 0}}
+@keyframes driftUp{from{translate:0 3px}to{translate:0 -4px}}
+@keyframes unfold{from{opacity:0;transform:rotate(-35deg) scale(.6)}}

@@ -1,0 +1,46 @@
+body.opening .bio>*,body.opening .console,body.opening #askByte{animation-play-state:paused}
+#intro{position:fixed;inset:0;max-width:none;max-height:none;width:100%;height:100%;margin:0;border:0;border-radius:0;overflow:hidden;background:radial-gradient(circle at center,#302055 0,#131127 34%,#090911 70%);color:white}
+#intro[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;animation:curtain 1.9s both}
+#intro::backdrop{background:transparent;backdrop-filter:none}
+#intro:before{content:'';position:absolute;inset:0;background:linear-gradient(#b598ff14 1px,transparent 1px),linear-gradient(90deg,#b598ff14 1px,transparent 1px);background-size:45px 45px;mask-image:radial-gradient(black,transparent 72%)}
+.orbit{position:relative;width:116px;height:116px;display:grid;place-items:center;animation:popByte .72s cubic-bezier(.17,.82,.22,1.4) both}
+.orbit:before,.orbit:after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #b99cff25;border-top-color:#76ffe9;border-bottom-color:#bc99ff;animation:spinByte 1.3s linear infinite}
+.orbit:after{inset:-11px;animation-direction:reverse;animation-duration:2.2s;border-bottom-color:transparent;border-top-color:#bc99ff}
+.byte{width:34px;height:34px;stroke:none;filter:drop-shadow(0 0 9px #ac81ff60)}
+.orbit .byte{width:78px;height:78px}
+.signature{font:700 clamp(56px,10vw,90px)/1 monospace;letter-spacing:-.095em;margin:32px 0 15px;animation:popByte .48s .23s both}
+.signature span{color:#bd9dff}
+.introName{font:15px monospace;letter-spacing:.3em;text-transform:uppercase;animation:enter .45s .42s both}
+#intro button{position:absolute;right:5%;bottom:6%;width:auto;padding:0 16px;font:14px monospace;border:1px solid #ffffff45;border-radius:23px}
+@keyframes spinByte{to{transform:rotate(360deg)}}
+@keyframes popByte{from{opacity:0;scale:.55;translate:0 15px}}
+@keyframes curtain{0%,73%{clip-path:circle(76vmax)}100%{clip-path:circle(0)}}
+#askByte{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));right:clamp(14px,2.5vw,42px);z-index:5;border-radius:40px;padding:9px 19px 9px 12px;gap:9px;color:white;background:linear-gradient(120deg,#423363,#221a40);border:1px solid #b094ff;box-shadow:0 8px 26px #08031655,0 0 22px #9765ff44;font-size:15px;font-weight:600;animation:enter .6s .25s backwards}
+#askByte:hover{transform:translateY(-4px);box-shadow:0 0 30px #956cff88}
+.eyes{transform-origin:center;animation:blinkByte 4s infinite}
+@keyframes blinkByte{0%,43%,49%,100%{scale:1}46%{scale:1 .08}}
+#chat{position:fixed;inset:auto clamp(10px,2.5vw,42px) calc(14px + env(safe-area-inset-bottom)) auto;width:min(395px,100vw - 20px);height:min(570px,90dvh);max-width:none;max-height:94dvh;margin:0;padding:0;overflow:hidden;background:var(--panel);border-color:color-mix(in srgb,var(--accent) 50%,var(--line));box-shadow:0 24px 80px #0803166b}
+#chat::backdrop{background:#06041852;backdrop-filter:blur(2px)}
+#chat[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;animation:enter .3s ease-out}
+#chat button{float:none}
+.chatHead,#ask{display:flex;align-items:center;gap:12px;padding:14px 17px}
+.chatHead{background:linear-gradient(115deg,var(--glow),transparent);border-bottom:1px solid var(--line)}
+.chatHead small{display:block;color:var(--muted);font:14px Arial}
+.chatHead button{margin-left:auto}
+#log{overflow:auto;padding:16px;overscroll-behavior:contain;min-height:0}
+#log>div{width:fit-content;max-width:92%;border-radius:16px 16px 16px 4px;background:var(--chip);padding:11px 14px;line-height:1.5;overflow-wrap:anywhere;margin-bottom:12px;animation:enter .25s ease-out}
+#log .mine{margin-left:auto;background:var(--solid);color:#161126;border-radius:16px 16px 4px 16px}
+#log a{font-size:15px;font-weight:600;margin-top:9px;text-decoration:underline;text-underline-offset:4px}
+#suggestions{padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px;max-height:23dvh;overflow:auto}
+#suggestions button{height:auto;width:auto;border:1px solid var(--line);border-radius:22px;font-size:14px;padding:5px 10px;color:var(--accent)}
+#suggestions button:hover{background:var(--grid);border-color:var(--accent)}
+#ask{gap:8px;padding:10px 14px 14px}
+#ask input{margin:0;min-width:0}
+#ask button{flex:none;background:var(--solid);color:#1a1633;border-radius:11px;width:44px;height:44px}
+footer.wrap{padding-bottom:100px;flex-wrap:wrap}
+#replay{font-size:14px}
+.hero .bio h1:first-of-type{width:fit-content;background:linear-gradient(105deg,var(--text) 30%,var(--accent) 47%,var(--text) 65%);background-size:300%;background-clip:text;color:transparent;animation:enter .74s backwards,gleam 2.2s .4s both}
+@keyframes gleam{from{background-position:100%}to{background-position:0%}}
+@media(max-width:720px){#askByte{padding:9px;bottom:calc(14px + env(safe-area-inset-bottom))}#askByte span{display:none}#replay{order:3;width:100%;margin-top:6px}}
+@media(max-height:490px){.orbit{display:none}.chatHead{padding:4px 12px}#ask{padding:5px 12px}}
+@media(forced-colors:active){.hero h1{color:CanvasText}}
