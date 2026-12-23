@@ -6,11 +6,13 @@ async function board(){
  return item?{rows:await new Response(item.stream).json(),etag:item.blob.etag}:{rows:[]};
 }
 const owner='rupamsana73@gmail.com';
+// The production Brevo key was created as a sensitive Vercel variable named portfolio.
+const brevoKey=process.env.BREVO_API_KEY || process.env.portfolio;
 async function sendMail(to,replyTo,subject,textContent){
  try{
   const result=await fetch('https://api.brevo.com/v3/smtp/email',{
    method:'POST',signal:AbortSignal.timeout(6500),
-   headers:{'api-key':process.env.BREVO_API_KEY,'Content-Type':'application/json'},
+   headers:{'api-key':brevoKey,'Content-Type':'application/json'},
    body:JSON.stringify({sender:{name:'Rupam Sana',email:process.env.BREVO_SENDER_EMAIL||owner},
     to:[{email:to}],replyTo:{email:replyTo},subject,textContent})
   });
@@ -20,7 +22,7 @@ async function sendMail(to,replyTo,subject,textContent){
  return false
 }
 async function notify({kind,email,name,message,when,time},ref){
- if(!process.env.BREVO_API_KEY)return false;
+ if(!brevoKey)return false;
  const interview=kind==='interview';
  const title=interview?'Interview request':'Portfolio message';
  const details=[name,email,when?'Preferred time (IST) '+when.slice(0,16).replace('T',' '):'',time].filter(Boolean).join('\n');
