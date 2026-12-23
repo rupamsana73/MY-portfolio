@@ -13,19 +13,29 @@ document.body.insertAdjacentHTML('beforeend',`
 <div id="suggestions"></div>
 <form id="ask"><input aria-label="Ask about Rupam" placeholder="Ask about Rupam…" maxlength="200" autocomplete="off" required><button aria-label="Send question">${icon('mail')}</button></form>
 </dialog>
-<dialog id="intro" aria-label="Rupam Sana portfolio intro"><div class="orbit">${robot}</div><div class="signature"><span>&lt;</span>${esc(p.initials)}<span>/&gt;</span></div><div class="introName">${esc(p.name)}</div><button>Skip intro</button></dialog>`);
+<dialog id="intro" aria-label="Rupam Sana portfolio intro">
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="horizon" aria-hidden="true"></div>
+<div class="orbit" aria-hidden="true"><div class="satellites"></div>${robot}</div>
+<div class="signature"><span>&lt;</span><b>${esc(p.initials)}</b><span>/&gt;</span></div>
+<div class="introName">${esc(p.name)}</div>
+<div class="introTrack" aria-hidden="true"><i></i></div>
+<button>Skip intro</button></dialog>`);
 const intro=$('#intro'),chat=$('#chat'),launcher=$('#askByte'),log=$('#log'),box=$('#ask input'),chips=$('#suggestions');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const introMs=3600;
+intro.style.setProperty('--duration',introMs+'ms');
 let timer;
 function playIntro(){
+ clearTimeout(timer);
  intro.showModal();
- timer=setTimeout(()=>intro.close(),reduce.matches?850:1900)
+ timer=setTimeout(()=>intro.close(),reduce.matches?1200:introMs)
 }
 intro.onclose=()=>clearTimeout(timer);
 intro.onclick=()=>intro.close();
 if(!reduce.matches&&!location.hash&&!document.documentElement.classList.contains('recruit')){
  let first=true;
- try{first=!sessionStorage.rsIntro;sessionStorage.rsIntro='seen'}catch{}
+ try{first=sessionStorage.rsIntro!=='orbit2';sessionStorage.rsIntro='orbit2'}catch{}
  if(first){
  document.body.classList.add('opening');
  intro.addEventListener('close',()=>document.body.classList.remove('opening'),{once:true});
