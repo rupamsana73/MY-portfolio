@@ -5,7 +5,9 @@ async function board(){
  const item=await get('arcade/top.json',{access:'private',useCache:false});
  return item?{rows:await new Response(item.stream).json(),etag:item.blob.etag}:{rows:[]};
 }
+const {waitUntil}=require('@vercel/functions');
 const owner='rupamsana73@gmail.com';
+const sender=process.env.BREVO_SENDER_EMAIL?.trim();
 // The production Brevo key was created as a sensitive Vercel variable named portfolio.
 const brevoKey=process.env.BREVO_API_KEY || process.env.portfolio;
 async function sendMail(to,replyTo,subject,textContent){
@@ -13,16 +15,36 @@ async function sendMail(to,replyTo,subject,textContent){
   const result=await fetch('https://api.brevo.com/v3/smtp/email',{
    method:'POST',signal:AbortSignal.timeout(6500),
    headers:{'api-key':brevoKey,'Content-Type':'application/json'},
-   body:JSON.stringify({sender:{name:'Rupam Sana',email:process.env.BREVO_SENDER_EMAIL||owner},
+   body:JSON.stringify({sender:{name:'Rupam Sana',email:sender},
     to:[{email:to}],replyTo:{email:replyTo},subject,textContent})
   });
-  if(result.ok&&(await result.json()).messageId)return true;
+  if(result.ok){
+   const {messageId}=await result.json();
+   if(messageId)return messageId;
+  }
   console.warn('Portfolio email rejected',result.status)
  }catch(error){console.warn('Portfolio email unavailable',error.name)}
  return false
 }
+// For self-tests only, record provider outcomes without logging addresses or content.
+async function checkDelivery(id,ref,role){
+ if(!id)return;
+ try{
+  const url=new URL('https://api.brevo.com/v3/smtp/statistics/events');
+  url.searchParams.set('messageId',id);
+  for(const delay of [4000,10000,18000]){
+   await new Promise(resolve=>setTimeout(resolve,delay));
+   const report=await fetch(url,{headers:{'api-key':brevoKey},signal:AbortSignal.timeout(4000)});
+   if(!report.ok){console.warn('Delivery report unavailable',ref,role,report.status);return}
+   const {events=[]}=await report.json();
+   const outcome=events.find(e=>e.messageId===id&&['delivered','blocked','error','invalid','hardBounce','softBounce','bounce','dropped'].includes(e.event));
+   if(outcome){console.info('Delivery report',ref,role,outcome.event);return}
+  }
+  console.info('Delivery report',ref,role,'pending')
+ }catch{console.warn('Delivery report unavailable',ref,role)}
+}
 async function notify({kind,email,name,message,when,time},ref){
- if(!brevoKey)return false;
+ if(!brevoKey||!sender)return false;
  const interview=kind==='interview';
  const title=interview?'Interview request':'Portfolio message';
  const details=[name,email,when?'Preferred time (IST) '+when.slice(0,16).replace('T',' '):'',time].filter(Boolean).join('\n');
@@ -33,7 +55,10 @@ async function notify({kind,email,name,message,when,time},ref){
   sendMail(email,owner,title+' received · '+ref,receipt+'\n\nReference '+ref+'\n\nRupam Sana\nhttps://rupam-sana-portfolio.vercel.app/')
  ]);
  if(!notified)console.warn('Owner notification failed',ref);
- return confirmed
+ if(email===owner){
+  waitUntil(Promise.all([checkDelivery(notified,ref,'owner'),checkDelivery(confirmed,ref,'receipt')]))
+ }
+ return Boolean(confirmed)
 }
 module.exports=async(req,res)=>{
  res.setHeader('Cache-Control','no-store');
