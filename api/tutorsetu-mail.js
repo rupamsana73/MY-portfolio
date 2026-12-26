@@ -11,6 +11,22 @@ module.exports = async (req, res) => {
       !timingSafeEqual(Buffer.from(secret), Buffer.from(key))) return end(401);
 
   const {kind, to, path} = req.body || {};
+  const apiKey = process.env.BREVO_API_KEY || process.env.portfolio;
+  const email = process.env.BREVO_SENDER_EMAIL;
+  if (!apiKey || !email) return end(503);
+  if (kind === "health") {
+    try {
+      const check = await fetch("https://api.brevo.com/v3/account", {
+        headers: {"api-key": apiKey.trim()}, redirect: "error", signal: AbortSignal.timeout(4500),
+      });
+      if (check.ok) return end(204);
+      const error = await check.json().catch(() => ({}));
+      const ip = String(error.message || "").match(/(?:[0-9]{1,3}\.){3}[0-9]{1,3}/);
+      return res.status(503).json({status: check.status, blockedIP: ip?.[0]});
+    } catch {
+      return end(503);
+    }
+  }
   if (typeof to !== "string" || to.length > 254 ||
       !/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(to)) return end(400);
   const origin = "https://tutorsetu-v2.vercel.app";
@@ -32,9 +48,6 @@ module.exports = async (req, res) => {
     textContent = subject + " using this link:\n\n" + origin + path +
       "\n\nIf you didn't request this, ignore this message. Never share this link.";
   }
-  const apiKey = process.env.BREVO_API_KEY || process.env.portfolio;
-  const email = process.env.BREVO_SENDER_EMAIL;
-  if (!apiKey || !email) return end(503);
   try {
     const response = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST", redirect: "error", signal: AbortSignal.timeout(9000),
