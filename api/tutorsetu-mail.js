@@ -42,7 +42,14 @@ module.exports = async (req, res) => {
       body: JSON.stringify({sender: {name: "TutorSetu", email: email.trim()},
         to: [{email: to}], subject, textContent}),
     });
-    return end(response.status === 201 ? 204 : 502);
+    if (response.status === 201) return end(204);
+    if (kind === "test") {
+      const error = await response.json().catch(() => ({}));
+      const reason = /ip address|unrecognised ip|unauthorized ip/i.test(error.message || "") ?
+        "restricted_ip" : /^[a-z_]{1,40}$/.test(error.code || "") ? error.code : "unknown";
+      return res.status(502).json({status: response.status, reason});
+    }
+    return end(502);
   } catch {
     return end(503);
   }
