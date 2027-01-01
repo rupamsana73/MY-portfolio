@@ -29,11 +29,11 @@ const profile = {
   },
   projects: [
     {
-      title: "Pandel Go", category: "Maps", icon: "map",
-      summary: "A Durga Puja guide for exploring 50+ pandals.",
-      tags: ["Leaflet.js", "Authentication", "AI"],
-      features: ["Explore pandals on a Leaflet map with routes and arrival estimates.", "Check crowd levels and get AI recommendations.", "Sign in to save favourites. Administrators can manage listings."],
-      url: "https://pandel-go-1.onrender.com"
+      title: "MediGuardian", category: "Healthcare", icon: "pulse",
+      summary: "Medicine reminders and dose tracking for families caring for older adults.",
+      tags: ["Django", "JavaScript", "PWA"],
+      features: ["Schedule medicine reminders and record when each dose was taken.", "Review dose history with linked caregivers.", "Keep prescriptions and health records together."],
+      url: "https://eldercare-medigurdian.vercel.app/"
     },
     {
       title: "TutorSetu", category: "Education", icon: "book",

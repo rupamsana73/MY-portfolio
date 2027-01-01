@@ -43,8 +43,8 @@ function resume(){
 }
 $('#readCV').onclick=resume;
 function askAI(){panel.close();window.startGuide()}
-const projects=['pandel-go','TUTORSETU_V2','django-expense-tracker'];
-const flows=[['Visitor','Leaflet map','Route & crowd information','Saved favourites'],['Student or tutor','Django REST API','Role-based permissions','Enquiries & protected files'],['Signed-in user','Django views','SQLite transactions','Monthly totals & CSV']];
+const projects=['eldercare-app','TUTORSETU_V2','django-expense-tracker'];
+const flows=[['Medicine schedule','Django dose log','Caregiver access check','Family dashboard'],['Student or tutor','Django REST API','Role-based permissions','Enquiries & protected files'],['Signed-in user','Django views','SQLite transactions','Monthly totals & CSV']];
 all('article').forEach((card,i)=>{
  const x=p.projects[i];
  addCardButtons();
@@ -65,7 +65,7 @@ all('article').forEach((card,i)=>{
 });
 add('#projects .filters','<button id="recommend">Find a project</button>');
 function recommend(){
- open('Find a project','<label for="interest">Which skills or problem are you interested in?</label><input id="interest" placeholder="Django, auth, finance, maps…"><div class="chips">'+['APIs','Maps','Analytics'].map(t=>'<button>'+t+'</button>').join('')+'</div><div id="matchResult" aria-live="polite"></div>');
+ open('Find a project','<label for="interest">Which skills or problem are you interested in?</label><input id="interest" placeholder="Django, auth, finance, healthcare…"><div class="chips">'+['APIs','Healthcare','Analytics'].map(t=>'<button>'+t+'</button>').join('')+'</div><div id="matchResult" aria-live="polite"></div>');
  const find=()=>{
  const value=$('#interest').value.trim();
  const ranked=rank(value,training.slice(0,3));
@@ -78,7 +78,7 @@ function recommend(){
 $('#recommend').onclick=recommend;
 // Character n-gram TF-IDF nearest-neighbour retrieval over portfolio facts.
 const training=[
- 'maps route gps travel location crowd AI pandal Leaflet recommendations মানচিত্র পুজো ভ্রমণ',
+ 'MediGuardian healthcare health care family elder medicine medication reminders caregivers dose tracking PWA prescription স্বাস্থ্য ওষুধ রিমাইন্ডার',
  'tutoring education testing role permissions django REST API APIs marketplace students security শিক্ষক টিউটর',
  'expense finance savings budgeting dashboard analytics data sqlite django CRUD CSV transactions spending খরচ টাকা হিসাব',
  'experience internship work job company backend developer responsibilities intern অভিজ্ঞতা কাজ ইন্টার্নশিপ',
@@ -97,7 +97,7 @@ function rank(text,docs){
 window.resumeMatch=text=>{
  const answers=[...p.projects.map(x=>x.title+' · '+x.summary+' '+x.features[0]),exp.role+' · '+exp.date+'. '+exp.description,p.about[0],Object.values(p.skills).flat().join(', '),cert.title+' · '+cert.issuer+' · '+cert.date,p.about[1]+' '+p.location+' · '+p.email];
  const best=rank(text,training)[0],quick=['Backend experience','Database skills','Education','Best project for APIs'];
- if(/recommend a project/i.test(text))return ['Which topic interests you?',null,['Finance','APIs','Maps']];
+ if(/recommend a project/i.test(text))return ['Which topic interests you?',null,['Finance','APIs','Healthcare']];
  if(best.score<.065)return ['I couldn’t match that question to a résumé fact. Try a topic below.',null,quick];
  const ids=['projects','projects','projects','experience','education','skills','certificate','contact'];
  return [answers[best.i],['View section','#'+ids[best.i]],quick]

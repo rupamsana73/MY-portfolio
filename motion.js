@@ -11,9 +11,8 @@ ${trace('M0 90L39 78 81 28 118 67H202L239 28 281 78 320 90M0 94H320M78 105V28H84
 <path class="water" opacity=".65" d="M25 107h51m12 0h26m8 0h85m9 0h68M56 114h36m38 0h54m32 0h39M82 121h48m40 0h60"/>`);
 $('#about').insertAdjacentHTML('beforeend',bridge);
 const drawings={
- map:`<g opacity=".32" stroke-width="5"><path d="M38 0l80 128M143 0L65 128M211 0l80 128M0 56l320 36M0 104l320-89M190 128L275 0"/></g>
- ${trace('M53 91L99 78 130 40 168 45 192 77 255 61')}
- ${dot(53,91)}<g class="float"><path fill="currentColor" d="M255 58Q226 23 255 20Q284 23 255 58Z"/><circle cx="255" cy="35" r="6" fill="var(--panel)"/></g>`,
+ pulse:`<g class="float"><path fill="currentColor" fill-opacity=".08" d="M160 108C140 91 97 61 113 33Q132 8 160 36Q188 8 207 33C223 61 180 91 160 108Z"/></g>
+ ${trace('M45 65H124L134 53L145 71L156 41L169 88L182 57L190 65H275')}${dot(45,65)}${dot(275,65)}`,
  book:`<g class="float">${trace('M160 103Q130 84 85 95V34Q127 23 160 42Q193 23 235 34V95Q190 84 160 103V42M77 42V104Q123 94 160 111Q197 94 243 104V42')}
  <path class="trace" pathLength="1" d="M99 49q22-4 46 5M99 61q22-4 46 5M99 73q22-4 32 2M175 54q24-9 46-5M175 66q24-9 46-5M175 78q15-6 30-6"/></g>
  <path d="M50 40h14M57 33v14M258 74h16M266 66v16M180 17h8M184 13v8"/>`,

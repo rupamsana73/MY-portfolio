@@ -47,7 +47,7 @@ $('#ask').addEventListener('submit',()=>unlock('ask'));
 $('#suggestions').addEventListener('click',e=>{if(e.target.closest('button'))unlock('ask')});
 document.addEventListener('activity-view',()=>unlock('stats'));
 const cases=[
- ['Planning a Puja route','Visitors choosing between 50+ pandals need to compare travel time and crowds before setting out.','A Leaflet map connects each listing to routes and arrival estimates. Crowd information and recommendations help narrow the list.','A visitor can compare locations and save favourites after signing in. Admins maintain the listings.'],
+ ['A shared medicine schedule','When care is shared, family members need to know which doses are still due and which have been taken.','Django stores scheduled times and dose logs separately. A care invitation links a family member to the schedule.','Linked caregivers can compare the scheduled time with the recorded time and review past doses.'],
  ['Separating student and tutor access','A tutoring marketplace must keep role-specific actions and uploaded documents under the right permissions.','Django 5 and Django REST Framework serve marketplace data. Role checks control access to protected files.','Automated tests check application behaviour. The API separates data access from the interface students and tutors use.'],
  ['From individual expenses to monthly trends','A long list of purchases makes it hard to see how spending changes from month to month.','Django handles creating, editing and deleting entries. Monthly summaries group those records for comparison.','Users can correct entries, review monthly spending and export their history for further analysis.']
 ];

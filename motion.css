@@ -11,7 +11,7 @@
 #skills .tags span:hover,#soft span:hover{border-color:var(--accent);box-shadow:0 3px 15px var(--grid)}
 article{overflow:hidden;transition:transform .25s,border-color .3s,box-shadow .4s}
 article>.art{width:calc(100% + 48px);height:auto;margin:-24px -24px 9px;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;--tint:color-mix(in srgb,currentColor 12%,transparent);background:radial-gradient(ellipse at 50% 70%,var(--tint),transparent 78%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:auto,22px 22px,22px 22px}
-.art.map{color:var(--mint)}.art.chart{color:var(--rose)}
+.art.pulse{color:var(--mint)}.art.chart{color:var(--rose)}
 article:hover>.art{transform:none}
 article:focus-within{border-color:var(--accent)}
 #education .row{position:relative;padding-left:26px;gap:6px}
