@@ -39,7 +39,8 @@ const profile = {
       title: "TutorSetu", category: "Education", icon: "book",
       summary: "A marketplace connecting students with tutors.",
       tags: ["Django 5", "DRF", "Testing"],
-      features: ["Serve marketplace data through Django REST Framework.", "Control access by user role and protect uploaded documents.", "Check application behaviour with automated tests."]
+      features: ["Serve marketplace data through Django REST Framework.", "Control access by user role and protect uploaded documents.", "Check application behaviour with automated tests."],
+      url: "https://tutorsetu-v2.vercel.app/"
     },
     {
       title: "Expense Tracker", category: "Finance", icon: "chart",

@@ -89,7 +89,7 @@ document.body.insertAdjacentHTML('afterbegin',`
 <div class="filters">${categories.map((c,i)=>`<button aria-pressed="${!i}">${esc(c)}</button>`).join('')}</div>
 <div class="cards">${p.projects.map((x,i)=>`<article>
 ${icon(x.icon)}<h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p>${tags(x.tags)}
-<button data-index="${i}" aria-haspopup="dialog" aria-label="${esc(u.details+' for '+x.title)}">${esc(u.details)} </button></article>`).join('')}</div>
+<div class="project-links"><button data-index="${i}" aria-haspopup="dialog" aria-label="${esc(u.details+' for '+x.title)}">${esc(u.details)} </button>${x.url?external(x.url,esc(u.live)):''}</div></article>`).join('')}</div>
 </section>
 <section id="experience">${heading('experience','bag')}<small>${esc(exp.date)}</small><h3>${esc(exp.role)}</h3><p>${esc(exp.description)}</p></section>
 <section id="education">${heading('education','book')}${p.education.map(([degree,school,year,grade])=>`<div class="row"><div><strong>${esc(degree)}</strong><br>${esc(school)}</div><div>${esc(year)}<br>${esc(grade)}</div></div>`).join('')}</section>
